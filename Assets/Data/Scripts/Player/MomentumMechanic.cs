@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class MomentumMechanic : MonoBehaviour {
     [Header("Momentum Settings")]
-    [Tooltip("How Fast the player loses Focus.")]
-    [SerializeField] private float focusLossMult = 2f;
     [Tooltip("Multiply fixedDeltaTime by this value.")]
     [SerializeField] private float timeScale = 1f;
 
@@ -52,6 +50,7 @@ public class MomentumMechanic : MonoBehaviour {
             StatusUI.Instance.UpdateFocusBar(focus, instant: true);
         }
         // Always drain speed stat, this value is clamped.
+        float focusLossMult = PlayerData.Data.Stats.FocusLossMult;
         Player.Instance.ChangeFocus(-focusLossMult * Time.fixedDeltaTime * 1.75f);
 
         bool hasFocus = focus > 0f;
